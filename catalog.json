@@ -237,37 +237,15 @@
       "group": "experts",
       "format": "Ein Hauptsponsor pro Edition",
       "name": "25 EXPERTS · Hauptsponsoring",
-      "desc": "Eigene Erfahrung einbringen und persönliche Beziehungen aufbauen. Wählen Sie Ihre Edition; Verfügbarkeit und fachliche Passung bestätigen wir im Gespräch.",
-      "unit": 8500,
-      "unitSuffix": "netto pro Edition",
-      "priceMeta": "Change Management · 2./3. Dezember 2026 · Köln",
+      "desc": "Bringen Sie Ihre Praxiserfahrung bei einer kommenden Edition ein. Thema, Verfügbarkeit und Leistungsumfang stimmen wir gemeinsam ab.",
+      "unit": null,
+      "unitSuffix": "",
+      "priceMeta": "Termin, Leistungsumfang und Preis je Edition auf Anfrage",
       "max": 1,
       "includes": [
-        "45 Minuten fachlich abgestimmter Praxisimpuls",
-        "2 Tickets für beide Tage, inklusive Aperitif und Dinner",
-        "Sichtbarkeit vor und während des Events",
-        "1 Executive Interview im VersicherungsTech Magazin",
-        "Kontaktdaten bei Zustimmung zur Weitergabe",
-        "Nennung im Dissenspapier und Erstzugriff auf die nächste Edition"
-      ],
-      "editions": [
-        {
-          "id": "change-management-2026",
-          "name": "Change Management · 2./3. Dezember 2026",
-          "unit": 8500,
-          "meta": "SESSEL HUB Rheinauhafen · Köln · Verfügbarkeit auf Anfrage"
-        },
-        {
-          "id": "weitere-edition",
-          "name": "Weitere Edition · Thema abstimmen",
-          "unit": null,
-          "meta": "Termin, Leistungsumfang und Preis nach Vereinbarung",
-          "includes": [
-            "Passende Edition gemeinsam auswählen",
-            "Leistungsumfang und Verfügbarkeit im Gespräch klären",
-            "Individuelles Angebot für Ihr Hauptsponsoring"
-          ]
-        }
+        "Passende Edition gemeinsam auswählen",
+        "Leistungsumfang und Verfügbarkeit im Gespräch klären",
+        "Individuelles Angebot für Ihr Hauptsponsoring"
       ],
       "goals": [
         "dialog",
@@ -519,35 +497,19 @@
       ]
     },
     "experts-sponsoring": {
-      "priceLine": "Change Management · 2./3. Dezember 2026 · Köln · 8.500 € netto, zuzüglich gesetzlicher Umsatzsteuer",
+      "priceLine": "Termin, Leistungsumfang und Preis je Edition auf Anfrage",
       "blocks": [
         {
-          "title": "Ein Hauptsponsor pro Edition",
-          "text": "Die vorliegende Change-Management-Edition hat einen Hauptsponsor mit dem einzigen Sponsor-Impuls. Verfügbarkeit und fachliche Passung bestätigen wir im persönlichen Gespräch."
+          "title": "Passende Edition finden",
+          "text": "Wir besprechen Ihr Thema und prüfen gemeinsam, welche kommende Edition fachlich passt und verfügbar ist."
         },
         {
-          "title": "45 Minuten Praxisimpuls",
-          "text": "Ein konkreter Praxisfall aus Ihrem Unternehmen, vorab fachlich abgestimmt. Der Impuls bringt Erfahrungen und Erkenntnisse in die gemeinsame Arbeit ein."
+          "title": "Leistungen abstimmen",
+          "text": "Welche Beiträge, Tickets und Sichtbarkeit zu einer Edition passen, vereinbaren wir individuell."
         },
         {
-          "title": "Zwei Tickets inklusive Abend",
-          "text": "Ihre beiden Vertreter nehmen an beiden Veranstaltungstagen sowie am Aperitif und Dinner am ersten Abend teil. Die Sponsorvertreter sind von den 25 kuratierten Teilnehmenden zu unterscheiden."
-        },
-        {
-          "title": "Sichtbarkeit rund um das Event",
-          "text": "Präsenz auf der Editionsseite, in der Anmeldestrecke, Teilnehmerkommunikation und im Programm sowie auf Namensschildern und im Veranstaltungsraum."
-        },
-        {
-          "title": "Executive Interview und Nachgang",
-          "text": "Ein als Partnerschaftsinhalt gekennzeichnetes Executive Interview im VersicherungsTech Magazin, Nennung im Dissenspapier und Erstzugriff auf das Hauptsponsoring der nächsten Edition."
-        },
-        {
-          "title": "Kontakte für den weiteren Austausch",
-          "text": "Im Nachgang erhalten Sie Kontaktdaten der Teilnehmenden, die einer Weitergabe zugestimmt haben. Eine feste Zahl von Kontakten oder Folgegesprächen wird nicht zugesagt."
-        },
-        {
-          "title": "Weitere Editionen",
-          "text": "Weitere Editionen sind individuell anfragbar. Termine, Leistungsumfang und Preise werden gesondert vereinbart; der Preis von 8.500 € gilt für die hier beschriebene Change-Management-Edition."
+          "title": "Individuelles Angebot",
+          "text": "Sie erhalten ein auf die Edition abgestimmtes Angebot. Die Change-Management-Edition vom 2. und 3. Dezember 2026 in Köln ist abgeschlossen."
         }
       ],
       "benefits": [
