@@ -141,7 +141,7 @@ function discoveryHTML(item) {
     <p class="customer-input"><strong>Ihr Beitrag</strong> ${esc(item.input)}</p>
     <p class="discovery-unit">${note}</p>
     <a class="btn btn-secondary" href="#konfigurator" data-add="${item.id}" aria-label="${esc(item.name)} für meine Anfrage auswählen">Für meine Anfrage auswählen <span aria-hidden="true">→</span></a>
-    ${item.id==='einzelartikel' ? '<a class="discovery-details" href="https://www.versicherungstech-magazin.de/wie-versicherungen-ihre-kernsysteme-fit-fur-das-ki-zeitalter-machen/" target="_blank" rel="noopener">Beispielartikel lesen</a>' : item.group==='einzel' ? '<a class="discovery-details" href="#anfrage">Fragen zum Ablauf stellen</a>' : `<a class="discovery-details" href="#${destination}">Details zum Format</a>`}
+    ${item.id==='einzelartikel' ? '<a class="discovery-details" href="https://www.versicherungstech-magazin.de/was-mussen-versicherer-jetzt-tun-um-beim-altersvorsorgedepot-zu-punkten/" target="_blank" rel="noopener">Beispielartikel lesen</a>' : item.group==='einzel' ? '<a class="discovery-details" href="#anfrage">Fragen zum Ablauf stellen</a>' : `<a class="discovery-details" href="#${destination}">Details zum Format</a>`}
     </div></details>
   </article>`;
 }

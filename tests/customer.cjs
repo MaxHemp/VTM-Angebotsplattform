@@ -18,6 +18,16 @@ fs.mkdirSync('test-results',{recursive:true});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+label+width);
   };
   await snap('top');
+  for(const [i,brand] of ['BSI','adesso','vobapay'].entries()){
+   const tab=p.locator('.journey-tabs button').nth(i);
+   assert((await tab.innerText()).includes(brand));
+   await tab.click();
+   const panel=p.locator('.journey-panel:visible');
+   assert((await panel.innerText()).toLowerCase().includes(brand.toLowerCase()));
+   await panel.locator('img').evaluate(img=>img.decode());
+   assert.equal(await panel.locator('a').first().getAttribute('href'),await panel.locator('.btn').getAttribute('href'));
+   await snap(brand);
+  }
   assert(!await p.isVisible('#konfigurator'));
   await p.click('.hero-actions a:first-child');
   await snap('offers');

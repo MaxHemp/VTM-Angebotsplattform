@@ -447,3 +447,10 @@
     .experience-hero h1 {letter-spacing:-.025em}
   }
 }
+.event-example {display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-block:2rem}
+.event-example .event-art {height:370px}
+.event-description h3 {font-size:1.75rem;line-height:1.2}
+.event-description p {margin-block:1rem}
+.event-description .journey-more {color:inherit}
+.journey-panel > a {min-width:0}
+@media(max-width:850px){.event-example{grid-template-columns:minmax(0,1fr)}}
