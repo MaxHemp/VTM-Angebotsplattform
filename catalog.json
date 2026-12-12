@@ -57,7 +57,8 @@
         "expertise",
         "dialog",
         "sichtbarkeit"
-      ]
+      ],
+      "input": "Ein Thema, einen Praxisfall und einen Experten für das Webinar benennen."
     },
     {
       "id": "themenpartnerschaft",
@@ -81,7 +82,30 @@
         "expertise",
         "sichtbarkeit"
       ],
-      "billing": "monthly"
+      "billing": "monthly",
+      "input": "Schwerpunkte für die nächsten Monate und feste Ansprechpartner abstimmen."
+    },
+    {
+      "id": "spotlight",
+      "group": "einzel",
+      "format": "Kompakter Praxisfall",
+      "name": "Insurance Spotlight",
+      "desc": "Zeigen Sie an einem konkreten Beispiel, welches Problem Ihre IT-Lösung bei einem Versicherer löst. Ihr Vertrieb kann Text und Grafik anschließend selbst nutzen.",
+      "includes": [
+        "Gekennzeichneter Partnerbeitrag im VTM mit bis zu 300 Wörtern und Link zu Ihrer Website",
+        "Eine Newsletter-Platzierung und ein Beitrag auf dem VTM-Unternehmenskanal bei LinkedIn",
+        "VTM-Grafik und Nutzungsrechte an Text und Grafik für Ihren eigenen Vertrieb",
+        "Auswertung nach 30 Tagen"
+      ],
+      "unit": 790,
+      "unitSuffix": "einmalig",
+      "priceMeta": "ein Anwendungsfall ohne Vertragsbindung",
+      "qtyLabel": "Spotlight",
+      "max": 1,
+      "goals": [
+        "sichtbarkeit"
+      ],
+      "input": "Link zur Lösung und ein Praxisbeispiel schicken, Entwurf freigeben. Planen Sie für die ersten Angaben etwa 15 Minuten ein."
     },
     {
       "id": "einzelartikel",
@@ -103,7 +127,8 @@
       "goals": [
         "sichtbarkeit",
         "expertise"
-      ]
+      ],
+      "input": "Fachliche Inhalte und Beispiele liefern und den Beitrag freigeben. Klären Sie mit uns vorab, ob Sie einen Text oder Stichpunkte liefern."
     },
     {
       "id": "fachwebinar",
@@ -125,7 +150,8 @@
       "goals": [
         "expertise",
         "dialog"
-      ]
+      ],
+      "input": "Referenten benennen, Inhalte abstimmen und am 45-minütigen Webinar teilnehmen."
     },
     {
       "id": "marktcheck",
@@ -146,7 +172,8 @@
       "max": 4,
       "goals": [
         "erkenntnisse"
-      ]
+      ],
+      "input": "Fragestellung und gewünschte Zielgruppe für die Befragung festlegen."
     },
     {
       "id": "eventbegleitung",
@@ -167,7 +194,8 @@
       "goals": [
         "dialog",
         "sichtbarkeit"
-      ]
+      ],
+      "input": "Termin, Programm und Moderationsbedarf mit uns besprechen."
     },
     {
       "id": "quartalssponsoring",
@@ -189,7 +217,8 @@
         "sichtbarkeit",
         "expertise"
       ],
-      "billing": "monthly"
+      "billing": "monthly",
+      "input": "Themen, Gäste und Werbebotschaft für das Quartal abstimmen."
     },
     {
       "id": "podcast-episode",
@@ -210,7 +239,8 @@
       "goals": [
         "expertise",
         "dialog"
-      ]
+      ],
+      "input": "Gast und Thema benennen, Vorgespräch und Aufzeichnung einplanen."
     },
     {
       "id": "podcast-ads",
@@ -230,7 +260,8 @@
       "max": 10,
       "goals": [
         "sichtbarkeit"
-      ]
+      ],
+      "input": "Kernbotschaft, Zielseite und Freigabe für den Spot liefern."
     },
     {
       "id": "experts-sponsoring",
@@ -250,7 +281,8 @@
       "goals": [
         "dialog",
         "expertise"
-      ]
+      ],
+      "input": "Edition und fachlichen Beitrag mit uns abstimmen."
     },
     {
       "id": "strategische-partnerschaft",
@@ -273,7 +305,8 @@
         "dialog",
         "erkenntnisse",
         "sichtbarkeit"
-      ]
+      ],
+      "input": "Ziele, Zeitrahmen und Budget für das Jahresprogramm besprechen."
     },
     {
       "id": "case-study",
@@ -292,7 +325,8 @@
       "max": 1,
       "goals": [
         "expertise"
-      ]
+      ],
+      "input": "Praxispartner, Ergebnisse und Freigaben bereitstellen."
     },
     {
       "id": "fachveranstaltung",
@@ -311,7 +345,8 @@
       "max": 1,
       "goals": [
         "dialog"
-      ]
+      ],
+      "input": "Zielgruppe, Termin und gewünschte Rolle festlegen."
     },
     {
       "id": "rubrikensponsoring",
@@ -330,7 +365,8 @@
       "max": 1,
       "goals": [
         "sichtbarkeit"
-      ]
+      ],
+      "input": "Rubrik und Zeitraum zur Verfügbarkeitsprüfung nennen."
     },
     {
       "id": "fuehrungskraefte",
@@ -362,7 +398,8 @@
         "sichtbarkeit",
         "expertise"
       ],
-      "billing": "monthly"
+      "billing": "monthly",
+      "input": "Monatliches Redaktionsgespräch und Freigabe der Beiträge einplanen."
     }
   ],
   "details": {

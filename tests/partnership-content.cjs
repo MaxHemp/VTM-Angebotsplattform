@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const base=process.env.TEST_URL||'http://127.0.0.1:8765';
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome'});
+  const browser=await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'})});
   try{
     const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
     await page.route('https://formspree.io/**',r=>r.abort());

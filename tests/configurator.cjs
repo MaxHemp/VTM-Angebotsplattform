@@ -21,7 +21,12 @@ fs.mkdirSync(output, {recursive:true});
     await route.fulfill({status:responseStatus,contentType:'application/json',body:JSON.stringify({ok:responseStatus===200})});
   });
   const card=id=>page.locator('.offer-card[data-id="'+id+'"]');
-  const select=async id=>{if(!await card(id).isVisible())await page.locator('#config-show-all').click();await card(id).getByRole('checkbox').click();};
+  const select=async id=>{if(!await page.locator('#konfigurator').isVisible()){
+    await page.locator('#finder-filters button[type=reset]').click();
+    const row=page.locator('.discovery-card[data-offer="'+id+'"]');
+    if(!await row.locator('[data-add]').isVisible()) await row.locator('summary').click();
+    return row.locator('[data-add]').click();
+  }if(!await card(id).isVisible())await page.locator('#config-show-all').click();await card(id).getByRole('checkbox').click();};
   const text=async selector=>(await page.locator(selector).innerText()).replace(/\u00a0/g,' ');
   const reset=async()=>page.locator('#reset-config').click();
   try {
@@ -45,29 +50,29 @@ fs.mkdirSync(output, {recursive:true});
     }
     // Discovery must lead small-budget visitors to actual selectable offers.
     const visibleOffers=()=>page.locator('.discovery-card:not([hidden])').evaluateAll(cards=>cards.map(c=>c.dataset.offer));
-    assert.equal(await page.locator('.discovery-card').count(),15);
-    assert.equal((await visibleOffers())[0],'einzelartikel');
+    assert.equal(await page.locator('.discovery-card').count(),16);
+    assert.equal((await visibleOffers())[0],'spotlight');
     await page.getByLabel('Budget je Leistung (netto)',{exact:true}).selectOption('2500');
-    assert.deepEqual(await visibleOffers(),['einzelartikel','podcast-ads','fuehrungskraefte']);
+    assert.deepEqual(await visibleOffers(),['spotlight','einzelartikel','podcast-ads']);
     await page.getByLabel('Ihr Kommunikationsziel',{exact:true}).selectOption('erkenntnisse');
     assert.equal(await page.locator('#finder-empty').isVisible(),true);
     await page.getByRole('button',{name:'Filter zurücksetzen',exact:true}).click();
-    assert.equal((await visibleOffers()).length,15);
+    assert.equal((await visibleOffers()).length,16);
     await page.locator('[data-path="kampagne"]').click();
     assert.deepEqual(await visibleOffers(),['themenkampagne']);
     await page.locator('[data-path="partnerschaft"]').click();
-    assert.deepEqual(await visibleOffers(),['themenpartnerschaft','quartalssponsoring','strategische-partnerschaft']);
+    assert.deepEqual(await visibleOffers(),['themenpartnerschaft']);
     await page.getByRole('button',{name:'Filter zurücksetzen',exact:true}).click();
     await page.getByLabel('Budget je Leistung (netto)',{exact:true}).selectOption('individuell');
     assert.equal((await visibleOffers()).length,5);
     assert((await visibleOffers()).includes('experts-sponsoring'));
-    await page.getByLabel('Budget je Leistung (netto)',{exact:true}).selectOption('5000');
+    await page.getByLabel('Budget je Leistung (netto)',{exact:true}).selectOption('m3000');
     assert((await visibleOffers()).includes('themenpartnerschaft'),'budget filter uses monthly package rates');
-    await page.locator('[data-path="5000"]').click();
+    await page.locator('#finder-budget').selectOption('5000');
     assert(!(await visibleOffers()).includes('themenpartnerschaft'),'entry path focuses on single services');
     // Printed overview always includes all offers, even while screen is filtered.
     await page.emulateMedia({media:'print'});
-    assert.equal(await page.locator('.discovery-card:visible').count(),15);
+    assert.equal(await page.locator('.discovery-card:visible').count(),16);
     assert.equal(await page.locator('#request-form').isVisible(),false);
     const sponsorPrice = page.locator('#angebot-experts-sponsoring + .beschreibung + .preis .betrag');
     assert.equal(await sponsorPrice.innerText(), 'Auf Anfrage', 'printed sponsor detail uses an open price, not zero');
@@ -85,7 +90,7 @@ fs.mkdirSync(output, {recursive:true});
     assert.equal(await text('#total-value'),'4.500 € + individuelles Angebot');
     assert.equal(await text('#recap-total-value'),'4.500 € + individuelles Angebot');
     await reset();
-    assert.equal(await page.locator('.offer-card').count(),15);
+    assert.equal(await page.locator('.offer-card').count(),16);
     assert(!await page.locator('body').innerText().then(t=>t.includes('PDF-Zusammenfassungen')));
     assert.deepEqual(await page.evaluate(()=>{
       const ids=Array.from(document.querySelectorAll('[id]'),e=>e.id);
@@ -135,7 +140,7 @@ fs.mkdirSync(output, {recursive:true});
     await reset();await select('eventbegleitung');
     assert.equal(await text('#total-value'),'5.490 €');
     assert.match(await card('eventbegleitung').innerText(),/zuzüglich Reisekosten/i);
-    assert.equal(await page.locator('#einzelleistungen .angebot').count(),4);
+    assert.equal(await page.locator('#einzelleistungen .angebot').count(),5);
     await reset();await select('quartalssponsoring');await select('podcast-episode');await select('podcast-ads');
     assert.equal(await text('#total-value'),'6.000 € einmalig + 10.000 € / Monat');
     assert.match(await text('#selection-notes'),/zusätzlich hinzu/);
@@ -150,7 +155,7 @@ fs.mkdirSync(output, {recursive:true});
     await page.evaluate(()=>localStorage.setItem('vtm-konfigurator-v4','null'));
     await page.reload({waitUntil:'networkidle'});
     assert.equal(await page.locator('#summary-list li').count(),0);
-    await page.locator('#config-show-all').click();
+    await select('spotlight');await page.locator('#config-show-all').click();await select('spotlight');
     await card('themenkampagne').getByRole('checkbox').focus();await page.keyboard.press('Space');
     assert.equal(await card('themenkampagne').getByRole('checkbox').getAttribute('aria-checked'),'true');
     await select('experts-sponsoring');await select('marktcheck');await select('case-study');
@@ -212,13 +217,13 @@ fs.mkdirSync(output, {recursive:true});
     assert.equal(await staticPage.locator('#angebot-experts-sponsoring + .beschreibung + .preis .betrag').innerText(), 'Auf Anfrage');
     assert.equal(await staticPage.locator('#request-form').getAttribute('method'),'POST');
     assert.equal(await staticPage.locator('.offer-check').first().isVisible(),false);
-    assert.equal(await staticPage.locator('.discovery-card:visible').count(),15);
+    assert.equal(await staticPage.locator('.discovery-card:visible').count(),16);
     assert.equal(await staticPage.locator('#finder-filters').isVisible(),false);
     if(studio) {
       assert.equal(await staticPage.locator('.studio-motion').isVisible(),false);
       assert.equal(await staticPage.locator('.studio-hero h1').isVisible(),true);
     }
     await nojs.close();
-    console.log('PASS: content, anchors, 15 offers, single services, prices, editions, custom quotes, deduplication notes, persistence, malformed storage, keyboard selection, copy, form validation, mocked success/failure, responsive layouts and no-JS fallback. No real inquiries sent.');
+    console.log('PASS: content, anchors, 16 offers, single services, prices, editions, custom quotes, deduplication notes, persistence, malformed storage, keyboard selection, copy, form validation, mocked success/failure, responsive layouts and no-JS fallback. No real inquiries sent.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

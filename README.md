@@ -14,6 +14,7 @@ der Original-Logos und des Podcast-Covers stehen in [BRAND.md](BRAND.md).
 |---|---|---|
 | VTM | Themenkampagne, 6–8 Wochen | 9.000 € einmalig |
 | VTM | Thought Leadership Kampagne, Jahresprogramm | 3.000 € pro Monat, quartalsweise kündbar |
+| VTM Einzelleistung | Insurance Spotlight · Kurzbeitrag, Newsletter, LinkedIn, Grafik und Auswertung | 790 € einmalig |
 | VTM Einzelleistung | Einzelartikel inkl. Newsletter-Versand und Social Media | 2.000 € pro Artikel |
 | VTM Einzelleistung | Moderiertes Webinar, 45 Minuten, inkl. Lead-Liste | 4.500 € pro Webinar |
 | VTM Einzelleistung | Markt-Check (Marktbefragung, Nutzungsrecht der Ergebnisse) | 4.800 € pro Befragung |
@@ -110,7 +111,7 @@ Nach dem Push den Pages-Build und die tatsächliche Website prüfen.
 
 ## Angebotsfinder
 
-Der Einstieg bietet drei Wege: Einzelleistungen, Themenkampagne und laufende Partnerschaften. Ziel- und Budgetfilter sind kombinierbar. Bei Einzelleistungen bezieht sich das Budget auf eine Einheit, bei laufenden Leistungen auf die Monatsrate. Individuelle Angebote werden separat gefiltert. Die Übersicht wird durch `sync` aus demselben Katalog wie der Konfigurator generiert (`goals` für die Zielzuordnung). Sie bleibt ohne JavaScript vollständig lesbar. Die Druckansicht enthält stets alle Angebote, unabhängig von aktiven Filtern, und kann über den Browser als PDF gespeichert werden.
+Drei Vorschläge öffnen das Insurance Spotlight, die Themenkampagne oder die laufende VTM-Kampagne. Einmalige und monatliche Budgets sind getrennt. Ziel- und Budgetfilter sind kombinierbar. Bei Einzelleistungen bezieht sich das Budget auf eine Einheit, bei laufenden Leistungen auf die Monatsrate. Individuelle Angebote werden separat gefiltert. Die Übersicht wird durch `sync` aus demselben Katalog wie der Konfigurator generiert (`goals` für die Zielzuordnung). Sie bleibt ohne JavaScript vollständig lesbar. Die Druckansicht enthält stets alle Angebote, unabhängig von aktiven Filtern, und kann über den Browser als PDF gespeichert werden.
 
 ## Visuelle Gestaltung
 
@@ -142,3 +143,5 @@ Standbildgenerierung (`GENERATE_POSTERS=1`) benötigt zusätzlich das Paket `sha
 Bei einem Austausch des Header-Motivs aktualisiert `GENERATE_STAGE_POSTERS=1`
 mit `node tests/experience.cjs` nur die beiden Header-Standbilder. Andere
 Bild- und Videoassets werden dabei nicht neu erzeugt.
+
+`node tests/customer.cjs` prüft den Weg vom Einstieg über die drei Empfehlungen bis zum Formular und zum Sponsoring bei sechs Bildschirmbreiten. Setzen Sie bei Bedarf CHROME_PATH und TEST_URL. Es werden keine Anfragen versendet.

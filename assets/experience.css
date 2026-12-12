@@ -392,3 +392,58 @@
   .discovery-description,.discovery-unit { font-size:8pt; }
   .discovery-content .btn,.discovery-details { display:none !important; }
 }
+
+/* Cooperation overview and compact touch layout */
+@media screen {
+  .site-nav li:has(a[hidden]), [hidden].recap-edit, #konfigurator[hidden], .site-footer a[hidden],
+  .experience-visual:has([data-renderer="fallback"]) .stage-toolbar { display:none !important; }
+  .experience-hero h1 { text-wrap:balance; overflow-wrap:break-word; }
+  .hero-entry { font:400 15px/1.5 var(--vtm-font-text); color:#c6d6ef; }
+  .hero-entry a {color:inherit;text-underline-offset:4px}
+  .experience-hero .hero-entry strong {color:#ffd27b;font-weight:600}
+  .hero-actions {flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 18px}
+  .hero-actions a:last-child {color:#dae6ff;min-height:44px}
+  .experience-hero:has([data-renderer="fallback"]) .stage-navigation {display:none}
+  .reach-interlude .wrap>div:first-child>p:not(.eyebrow) {max-width:52ch;font-size:16px;line-height:1.55;color:#42516b}
+  .journey-section,.offer-finder {padding-block:clamp(2rem,5vw,5rem)}
+  .journey-copy .btn {margin-top:16px}
+  .entry-paths a small,.entry-paths a span,.finder-controls label,.finder-note,.customer-input {font:400 15px/1.5 var(--vtm-font-text)}
+  .entry-paths a span {color:#1f4fa3;font-weight:600}
+  .customer-input {grid-column:1/-1;color:#40516f}
+  .customer-input strong {display:block;color:#0a1638}
+  #finder-results,.offer-card,#experts {scroll-margin-top:88px}
+  .discovery-details,.journey-more {min-height:44px;display:inline-flex;align-items:center}
+  .finder-controls select, #request-form :is(input,textarea) {font-size:16px;min-height:46px}
+  .site-nav a span[aria-hidden],.hero-actions span[aria-hidden],.journey-tabs b,.discovery-content .btn span {font-family:Arial,sans-serif}
+  .site-nav .nav-links a[hidden]{display:none!important}
+  @media(max-width:760px) {
+    .experience-layout {padding-top:28px}
+    .experience-intro {gap:18px}
+    .experience-hero h1 {font-size:clamp(31px,8.6vw,43px);line-height:1.1}
+    .experience-hero .experience-lead {font-size:16px;line-height:1.5;margin-bottom:12px!important}
+    .hero-entry {margin-top:10px}
+    .spatial-stage {height:clamp(210px,64vw,355px)}
+    .journey-section .journey-tabs {display:flex;flex-wrap:wrap;gap:6px}
+    .journey-section .journey-tabs button {width:auto;flex:1 0 auto;padding:10px 8px;min-height:46px;font-size:14px}
+    .journey-section .journey-tabs button :is(span,b){display:none}
+    .journey-panel .journey-art {height:190px;min-height:0;aspect-ratio:auto}
+    .entry-paths a {padding:16px}
+    .entry-paths a small {margin-block:4px}
+    .discovery-content .btn {white-space:normal;line-height:1.35}
+    .has-bar {scroll-padding-bottom:100px}
+    #request-form {padding-bottom:75px}
+  }
+}
+@media screen {
+  .reach-link {display:inline-block;margin-top:18px;font:400 15px/1.5 var(--vtm-font-text);color:#bfdaff;text-underline-offset:4px}
+  .at-form #mobile-bar, .at-form #toast {display:none!important}
+  .finder-status {flex-wrap:wrap}
+  #show-all {min-height:44px;color:#1f4fa3}
+  .catalog-title h3 + span,.catalog-price small,.finder-status a,.discovery-unit,.discovery-details {font-size:13px}
+  .experience-visual:has([data-renderer="loading"]) .stage-toolbar {visibility:hidden}
+  @media(max-width:600px){
+    .reach-link {font-size:14px;margin-top:12px}
+    .hero-entry {font-size:14px}
+    .experience-hero h1 {letter-spacing:-.025em}
+  }
+}

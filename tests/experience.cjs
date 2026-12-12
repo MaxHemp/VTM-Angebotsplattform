@@ -9,7 +9,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8765';
 const output=path.join(__dirname,'../test-results');
 fs.mkdirSync(output,{recursive:true});
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome'});
+  const browser=await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'})});
   const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:generateStagePosters?2:1,reducedMotion:'reduce'});
   await context.route('https://formspree.io/**',r=>r.abort());
   const page=await context.newPage(),errors=[];
@@ -61,7 +61,7 @@ fs.mkdirSync(output,{recursive:true});
     await menu.press('Escape');
     assert.equal(await page.locator('#primary-menu').isVisible(),false);
     await menu.click();
-    await page.locator('#primary-menu').getByRole('link',{name:'Ihr Weg',exact:true}).click();
+    await page.locator('#primary-menu').getByRole('link',{name:'Beispiele',exact:true}).click();
     assert.equal(await menu.getAttribute('aria-expanded'),'false');
     await page.setViewportSize({width:1440,height:1000});
     await page.locator('.event-motion').click();
@@ -79,14 +79,14 @@ fs.mkdirSync(output,{recursive:true});
     await page.locator('#finder-filters button[type="reset"]').click();
     await page.locator('.discovery-card[data-offer="experts-sponsoring"] summary').click();
     await page.locator('.discovery-card[data-offer="experts-sponsoring"] [data-add]').click();
-    assert.match(await page.locator('#total-value').innerText(),/8\.500/);
+    assert.match(await page.locator('#total-value').innerText(),/Individuelles Angebot/);
     await page.locator('#reset-config').click();
     await page.getByRole('link',{name:'Leistungen & Preise',exact:true}).click();
     await page.locator('.discovery-card[data-offer="einzelartikel"] summary').click();
-    await page.locator('.discovery-card[data-offer="einzelartikel"] .discovery-details').click();
-    assert.equal(await page.locator('#angebot-einzelartikel').isVisible(),true);
+    assert.match(await page.locator('.discovery-card[data-offer="einzelartikel"] .discovery-details').getAttribute('href'),/kernsysteme/);
+    assert.equal(await page.locator('.discovery-card[data-offer="einzelartikel"] .customer-input').isVisible(),true);
     await page.getByRole('link',{name:'25 EXPERTS',exact:true}).first().click();
-    assert.equal(await page.locator('#weg-dialog').isVisible(),true);
+    assert.equal(await page.locator('#experts').isVisible(),true);
     assert.equal(await page.locator('.journey-video').evaluate(v=>v.paused),true);
     // No horizontal overflow, including each journey and its media at phone widths.
     for(const width of [320,390,768,1440]){

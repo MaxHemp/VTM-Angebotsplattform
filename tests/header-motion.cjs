@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const output=path.join(__dirname,'../test-results');
 fs.mkdirSync(output,{recursive:true});
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome'});
+  const browser=await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'})});
   try{
     const page=await browser.newPage({viewport:{width:1440,height:1100},reducedMotion:'no-preference'});
     await page.route('https://formspree.io/**',r=>r.abort());
