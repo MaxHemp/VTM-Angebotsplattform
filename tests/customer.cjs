@@ -36,12 +36,41 @@ fs.mkdirSync('test-results',{recursive:true});
    assert.equal(await p.locator('.discovery-card:visible details[open]').count(),1);
   }
   await snap('product');
-  await p.click('[data-offer="spotlight"] [data-add]');
-  assert.match(await p.innerText('#total-value'),/790/);
-  if(width<980)await p.click('#mobile-bar a');
-  await p.click('#zusammenfassung a[href="#anfrage"]');
-  await snap('request');
+  await p.click('[data-offer="spotlight"] [data-go]');
   assert.match(await p.innerText('#recap-total-value'),/790/);
+  await snap('request');
+  await p.click('.recap-edit');
+  await p.click('#reset-config');
+  for(const [goal,budget,period,expected] of [
+    ['dialog','5000','einmal','Moderiertes Webinar'],
+    ['expertise','2500','einmal','Fachartikel'],
+    ['loesung','1000','einmal','Insurance Spotlight'],
+    ['sichtbarkeit','10000','quartal','Themenkampagne'],
+    ['dauer','m3000','laufend','Thought Leadership'],
+    ['erkenntnisse','5000','einmal','Markt-Check'],
+    ['dialog','1000','einmal',null],
+    ['dialog','individuell','einmal','25 EXPERTS']
+  ]){
+    await p.selectOption('#finder-goal',goal);
+    await p.selectOption('#finder-budget',budget);
+    await p.selectOption('#timeline',period);
+    assert.equal(await p.isVisible('#advice'),!!expected);
+    if(expected)assert((await p.innerText('#advice h4')).includes(expected));
+    else assert(await p.isVisible('#finder-empty'));
+    if(expected==='Moderiertes Webinar'){
+      assert(!await p.locator('#alternative').innerText());
+      await p.locator('#beratung').evaluate(e=>e.scrollIntoView());
+      await snap('advice');
+      await p.click('#advice-more');
+      assert(await p.isVisible('[data-offer="fachwebinar"] .customer-input'));
+    }
+  }
+  await p.click('#advice-ask');
+  assert.match(await p.innerText('#recap-list'),/25 EXPERTS/);
+  await p.click('.recap-edit');
+  await p.click('#reset-config');
+  await p.click('.journey-panel:visible .journey-more');
+  assert.match(await p.innerText('#recap-total-value'),/2.000/);
   await p.click('.recap-edit');
   await p.click('#reset-config');
   assert(!await p.isVisible('#konfigurator'));

@@ -128,9 +128,35 @@ function featuredHTML(item) {
 
 /* Same source for overview and configurator. Recurring services always use
    monthly rates; no aggregate contract prices are presented. */
+// Short buying paths share the catalogue prices and the same request state.
+const highlights = [
+  ['spotlight','spotlight','Insurance Spotlight','Kurz & konkret','Eine IT-Lösung an einem Praxisfall zeigen.','research',['Bis zu 300 Wörter','Newsletter und LinkedIn','Grafik für Ihren Vertrieb']],
+  ['einzelartikel','einzelartikel','Fachartikel','Empfohlener Einstieg','Erklären Sie, wie Sie ein Problem bei Versicherern lösen.','editorial',['Redaktionelle Aufbereitung','Veröffentlichung im VTM','Newsletter und Social Media']],
+  ['themenkampagne','kampagne','Themenkampagne','6–8 Wochen','Leser vom Fachbeitrag ins Gespräch bringen.','dialog',['Fachbeiträge','Moderiertes Webinar','Newsletter und LinkedIn']],
+  ['themenpartnerschaft','partnerschaft','Partnerschaft','Quartalsweise kündbar','Über das Jahr hinweg ein Fachthema besetzen.','podcast',['Jahresplanung','Eigenes Themendossier','Fachbeiträge und Webinare']]
+];
+function highlightsHTML(){
+  return highlights.map(([id,path,title,label,benefit,image,points])=>{
+    const item=catalog.items.find(i=>i.id===id);
+    return `<article class="product ${id==='einzelartikel'?'featured':''}">
+      <img src="assets/editorial-${image}.webp" alt="" loading="lazy">
+      <div class="product-info">
+        <p class="product-label">${label}</p><h3>${title}</h3>
+        <p class="benefit-line">${benefit}</p>
+        <ul>${points.map(t=>`<li>${t}</li>`).join('')}</ul>
+        <p class="rate">${nb(fmt.format(item.unit))} <small>${item.billing?'pro Monat':'einmalig'}</small></p>
+        <div class="product-actions">
+          <a class="btn btn-primary" href="#anfrage" data-add="${id}" data-go="anfrage" aria-label="${title} anfragen">Anfragen</a>
+          <a href="#finder-results" data-path="${path}" aria-label="Details für ${title}">Details →</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('\n');
+}
+
 function discoveryHTML(item) {
   const channel = item.group === 'podcast' ? 'Insurance Monday' : item.group === 'experts' ? '25 EXPERTS' : 'VTM';
-  const note = `${esc(item.unitSuffix)} · ${esc(item.priceMeta || '')}`;
+  const note = [item.unitSuffix,item.priceMeta].filter(Boolean).map(esc).join(" · ");
   const destination = ({'podcast-ads':'format-ads','podcast-episode':'format-episode','quartalssponsoring':'format-sponsoring','strategische-partnerschaft':'strategie'})[item.id] || (item.group === 'extras' ? 'ergaenzungen' : `angebot-${item.id}`);
   return `<article class="discovery-card" data-offer="${item.id}" data-channel="${item.group}">
     <details>
@@ -140,7 +166,8 @@ function discoveryHTML(item) {
     <ul class="catalog-includes">${item.includes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
     <p class="customer-input"><strong>Ihr Beitrag</strong> ${esc(item.input)}</p>
     <p class="discovery-unit">${note}</p>
-    <a class="btn btn-secondary" href="#konfigurator" data-add="${item.id}" aria-label="${esc(item.name)} für meine Anfrage auswählen">Für meine Anfrage auswählen <span aria-hidden="true">→</span></a>
+    <div class="product-actions"><a class="btn btn-primary" href="#anfrage" data-go="anfrage" data-add="${item.id}">Direkt anfragen</a>
+    <a class="save-item js-only" href="#konfigurator" data-add="${item.id}" aria-label="${esc(item.name)} zur Auswahl hinzufügen">Merken / kombinieren</a></div>
     ${item.id==='einzelartikel' ? '<a class="discovery-details" href="https://www.versicherungstech-magazin.de/was-mussen-versicherer-jetzt-tun-um-beim-altersvorsorgedepot-zu-punkten/" target="_blank" rel="noopener">Beispielartikel lesen</a>' : item.group==='einzel' ? '<a class="discovery-details" href="#anfrage">Fragen zum Ablauf stellen</a>' : `<a class="discovery-details" href="#${destination}">Details zum Format</a>`}
     </div></details>
   </article>`;
@@ -237,6 +264,7 @@ function syncFile(file) {
   const initialTotal = item => itemTotal(item, item.dims ? Object.fromEntries(item.dims.map(d=>[d.key,d.default])) : 1);
   const rank = item => item.unit === null ? 2 : item.billing === 'monthly' ? 1 : 0;
   const discovery = [...sorted].sort((a,b)=>rank(a)-rank(b) || (initialTotal(a) ?? Infinity)-(initialTotal(b) ?? Infinity));
+  src = replaceContainer(file,src,'<div class="entry-paths" aria-label="Vier Möglichkeiten für die Zusammenarbeit">',highlightsHTML(),false).src;
   src = replaceContainer(file, src, '<div class="discovery-grid" id="finder-results" tabindex="-1" aria-label="Passende Angebote">', discovery.map(discoveryHTML).join('\n'), false).src;
 
   /* 1. JS-Block */

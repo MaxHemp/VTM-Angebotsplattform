@@ -238,7 +238,7 @@
       "max": 12,
       "goals": [
         "expertise",
-        "dialog"
+        "sichtbarkeit"
       ],
       "input": "Gast und Thema benennen, Vorgespräch und Aufzeichnung einplanen."
     },

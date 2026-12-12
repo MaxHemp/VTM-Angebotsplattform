@@ -111,7 +111,7 @@ Nach dem Push den Pages-Build und die tatsächliche Website prüfen.
 
 ## Angebotsfinder
 
-Drei Vorschläge öffnen das Insurance Spotlight, die Themenkampagne oder die laufende VTM-Kampagne. Einmalige und monatliche Budgets sind getrennt. Ziel- und Budgetfilter sind kombinierbar. Bei Einzelleistungen bezieht sich das Budget auf eine Einheit, bei laufenden Leistungen auf die Monatsrate. Individuelle Angebote werden separat gefiltert. Die Übersicht wird durch `sync` aus demselben Katalog wie der Konfigurator generiert (`goals` für die Zielzuordnung). Sie bleibt ohne JavaScript vollständig lesbar. Die Druckansicht enthält stets alle Angebote, unabhängig von aktiven Filtern, und kann über den Browser als PDF gespeichert werden.
+Vier Vorschläge führen zum Spotlight, Fachartikel, zur Themenkampagne und zur Partnerschaft. Die Kurzansicht wird beim Sync aus den Katalogpreisen und den Kurztexten in scripts/sync-catalog.mjs erstellt. Der Finder berücksichtigt Ziel, Budget und Zeitraum. Direktanfragen übernehmen die Leistung ins Formular und behalten bestehende Positionen bei. Mengen und Kombinationen lassen sich über „Bearbeiten“ ändern. Einmalige und monatliche Budgets sind getrennt. Ziel- und Budgetfilter sind kombinierbar. Bei Einzelleistungen bezieht sich das Budget auf eine Einheit, bei laufenden Leistungen auf die Monatsrate. Individuelle Angebote werden separat gefiltert. Die Übersicht wird durch `sync` aus demselben Katalog wie der Konfigurator generiert (`goals` für die Zielzuordnung). Sie bleibt ohne JavaScript vollständig lesbar. Die Druckansicht enthält stets alle Angebote, unabhängig von aktiven Filtern, und kann über den Browser als PDF gespeichert werden.
 
 ## Visuelle Gestaltung
 
@@ -144,4 +144,4 @@ Bei einem Austausch des Header-Motivs aktualisiert `GENERATE_STAGE_POSTERS=1`
 mit `node tests/experience.cjs` nur die beiden Header-Standbilder. Andere
 Bild- und Videoassets werden dabei nicht neu erzeugt.
 
-`node tests/customer.cjs` prüft den Weg vom Einstieg über die drei Empfehlungen bis zum Formular und zum Sponsoring bei sechs Bildschirmbreiten. Setzen Sie bei Bedarf CHROME_PATH und TEST_URL. Es werden keine Anfragen versendet.
+`node tests/customer.cjs` prüft den Weg vom Einstieg über die vier Angebote und die Empfehlung bis zum Formular und zum Sponsoring bei sechs Bildschirmbreiten. Setzen Sie bei Bedarf CHROME_PATH und TEST_URL. Es werden keine Anfragen versendet.

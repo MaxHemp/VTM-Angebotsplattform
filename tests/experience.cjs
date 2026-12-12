@@ -73,14 +73,14 @@ fs.mkdirSync(output,{recursive:true});
       const frame=await page.locator('.journey-video').evaluate(v=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c.toDataURL('image/png').split(',')[1];});
       await sharp(Buffer.from(frame,'base64')).resize(1200).webp({quality:86}).toFile(path.join(__dirname,'../assets/experts-poster.webp'));
     }
-    await page.locator('.scope-library > summary').click();
-    await page.locator('#weg-dialog [data-find-goal]').click();
+    await page.locator('.event-description [data-find-goal]').click();
+    await page.click('#browse');
     assert.equal(await page.locator('#finder-goal').inputValue(),'dialog');
     assert.equal(await page.locator('.discovery-card[data-offer="experts-sponsoring"]').isVisible(),true);
     assert.equal(await page.locator('.discovery-card[data-offer="podcast-ads"]').isVisible(),false);
     await page.locator('#finder-filters button[type="reset"]').click();
     await page.locator('.discovery-card[data-offer="experts-sponsoring"] summary').click();
-    await page.locator('.discovery-card[data-offer="experts-sponsoring"] [data-add]').click();
+    await page.locator('.discovery-card[data-offer="experts-sponsoring"] .save-item').click();
     assert.match(await page.locator('#total-value').innerText(),/Individuelles Angebot/);
     await page.locator('#reset-config').click();
     await page.getByRole('link',{name:'Leistungen & Preise',exact:true}).click();
