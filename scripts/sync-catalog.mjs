@@ -132,27 +132,25 @@ function featuredHTML(item) {
 const highlights = [
   ['spotlight','spotlight','Einfach ausprobieren','Stellen Sie einen konkreten Einsatz Ihrer Lösung vor.','format-article',['Kurzbeitrag bis 300 Wörter','Newsletter und LinkedIn','Grafik für Ihren Vertrieb']],
   ['einzelartikel','einzelartikel','Unsere Empfehlung','Zeigen Sie, wie Ihr Team ein Problem bei Versicherern löst.','example-adesso',['Redaktionelle Aufbereitung','Newsletter und Social Media','Veröffentlichung im VTM']],
-  ['themenkampagne','kampagne','In 6–8 Wochen ins Gespräch','Laden Sie Leser Ihrer Fachbeiträge zum Webinar ein.','format-webinar',['Fachbeiträge und Verbreitung','Moderiertes Webinar','Newsletter und LinkedIn']],
-  ['themenpartnerschaft','partnerschaft','Dauerhaft sichtbar bleiben','Besetzen Sie ein Thema mit einer eigenen Fachserie.','example-bsi',['Themendossier und Webinare','Quartalsweise kündbar','Redaktionsplan für ein Jahr']]
+  ['themenkampagne','kampagne','In 6–8 Wochen ins Gespräch','Laden Sie Leser Ihrer Fachbeiträge innerhalb von sechs bis acht Wochen zum Webinar ein.','format-webinar',['Fachbeiträge und Verbreitung','Moderiertes Webinar','Newsletter und LinkedIn']],
+  ['themenpartnerschaft','partnerschaft','Dauerhaft sichtbar bleiben','Besetzen Sie ein Thema mit einer eigenen Fachserie.','format-research',['Themendossier und Webinare','Quartalsweise kündbar','Redaktionsplan für ein Jahr']]
 ];
 function highlightsHTML(){
   return highlights.map(([id,path,label,benefit,image,points])=>{
     const item=catalog.items.find(i=>i.id===id);
     const title=item.name;
-    return `<article class="product ${id==='einzelartikel'?'featured':''}">
-      <div class="preview preview-${path}" aria-hidden="true">
-        <img src="assets/${image}.webp" alt="" loading="lazy">
-${id==='themenpartnerschaft'?'<img src="assets/example-vobapay.webp" alt="" loading="lazy"><img src="assets/example-adesso.webp" alt="" loading="lazy">':''}
-${id==='spotlight'?'<div class="phone"><b>VTM</b><small>Insurance Spotlight</small><strong>KI in der Schadenprüfung</strong><i></i><i></i><i></i></div>':''}
-      </div>
-      <div class="product-info">
-        <p class="product-label">${label}</p><h3>${title}</h3>
+    return `<article class="product${id==='einzelartikel'?' featured':''}">
+      <h3><button class="offer-title" type="button" aria-controls="intro-${id}" aria-expanded="true">
+        <span class="offer-name">${title}${id==='einzelartikel'?'<small>Empfehlung</small>':''}</span>
+        <span class="rate">${nb(fmt.format(item.unit))} <small>${item.billing?'pro Monat':'einmalig'}</small></span>
+      </button></h3>
+      <div class="product-info" id="intro-${id}">
+        <img src="assets/${image}.webp" alt="" width="640" height="360" loading="lazy">
         <p class="benefit-line">${benefit}</p>
         <ul>${points.map(t=>`<li>${t}</li>`).join('')}</ul>
-        <p class="rate">${nb(fmt.format(item.unit))} <small>${item.billing?'pro Monat':'einmalig'}</small></p>
         <div class="product-actions">
-          <a class="btn btn-primary" href="#anfrage" data-add="${id}" data-go="anfrage" aria-label="${title} anfragen">Anfragen</a>
-          <a href="#finder-results" data-path="${path}" aria-label="Details für ${title}">Details →</a>
+          <a class="btn btn-primary" href="#anfrage" data-add="${id}" data-go="anfrage" aria-label="${title} anfragen">Unverbindlich anfragen</a>
+          <a href="#finder-results" data-path="${path}" aria-label="Details für ${title}">Leistungsdetails</a>
         </div>
       </div>
     </article>`;

@@ -75,6 +75,7 @@ fs.mkdirSync(output,{recursive:true});
       await sharp(Buffer.from(frame,'base64')).resize(1200).webp({quality:86}).toFile(path.join(__dirname,'../assets/experts-poster.webp'));
     }
     await page.locator('.event-description [data-find-goal]').click();
+    await page.click('#recommend');
     await page.click('#browse');
     assert.equal(await page.locator('#finder-goal').inputValue(),'dialog');
     assert.equal(await page.locator('.discovery-card[data-offer="experts-sponsoring"]').isVisible(),true);
@@ -95,11 +96,19 @@ fs.mkdirSync(output,{recursive:true});
     for(const width of [320,390,768,1440]){
       await page.setViewportSize({width,height:1000});
       await page.getByRole('link',{name:'VersicherungsTech Magazin, zum Seitenanfang',exact:true}).click();
-      await page.locator('[data-scene="0"]').click();
-      assert.equal(await page.locator('.spatial-stage').getAttribute('data-layout'),width<=760?'compact':'wide');
+      if(width>=900){
+        await page.locator('[data-scene="0"]').click();
+        assert.equal(await page.locator('.spatial-stage').getAttribute('data-layout'),'wide');
+      }else{
+        assert(!await page.locator('#medien').isVisible());
+        await page.click('.nav-toggle');
+        await page.click('.nav-audio a');
+        assert(await page.isVisible('#podcast'));
+        await page.locator('.scope-library>summary').click();
+      }
       assert(await page.locator('.stage-choices strong').evaluateAll(items=>items.every(e=>e.scrollWidth<=e.clientWidth+1)),`Brand captions remain within their own columns at ${width}px`);
       await page.screenshot({path:path.join(output,`brand-header-${width}.png`)});
-      if(generateStagePosters&&width===390)await sharp(await page.locator('.spatial-stage').screenshot()).webp({quality:92}).toFile(path.join(__dirname,'../assets/stage-poster-mobile.webp'));
+
       for(const goal of ['sichtbarkeit','expertise','dialog']){
         await page.locator(`[data-journey="${goal}"]`).click();
         const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).position!=='fixed').slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),text:e.textContent.trim().slice(0,60)})));
@@ -113,13 +122,13 @@ fs.mkdirSync(output,{recursive:true});
     await page.screenshot({path:path.join(output,'experience-desktop.png')});
     assert.deepEqual(errors,[]);
     // WebGL failure must retain the still image and all business interactions.
-    const fallback=await browser.newContext({viewport:{width:390,height:844}});
+    const fallback=await browser.newContext({viewport:{width:1200,height:844}});
     await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2'||type==='webgl')return null;return original.call(this,type,...args);};});
     const fp=await fallback.newPage();await fp.goto(base,{waitUntil:'networkidle'});
     await fp.locator('.spatial-stage').scrollIntoViewIfNeeded();
     await fp.waitForFunction(()=>document.querySelector('.spatial-stage').dataset.renderer==='fallback');
     assert.equal(await fp.locator('.stage-poster').evaluate(i=>i.complete&&i.naturalWidth>0),true);
-    assert.match(await fp.locator('.stage-poster').evaluate(i=>i.currentSrc),/stage-poster-mobile/);
+    assert.match(await fp.locator('.stage-poster').evaluate(i=>i.currentSrc),/stage-poster\.webp/);
     await fp.locator('[data-journey="dialog"]').click();
     assert.equal(await fp.locator('#weg-dialog').isVisible(),true);
     await fallback.close();
