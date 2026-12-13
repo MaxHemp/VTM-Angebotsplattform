@@ -18,6 +18,11 @@ fs.mkdirSync('test-results',{recursive:true});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+label+width);
   };
   await snap('top');
+  if(width<=1050) {
+   if(width<800)await p.tap('.quick-contact');else await p.click('.quick-contact');
+   assert(await p.locator('#f-name').evaluate(el=>el.getBoundingClientRect().top<innerHeight),'contact field in view');
+   await p.click('.logo-link');
+  }
   for(const [i,brand] of ['BSI','adesso','vobapay'].entries()){
    const tab=p.locator('.journey-tabs button').nth(i);
    assert((await tab.innerText()).includes(brand));
@@ -46,12 +51,12 @@ fs.mkdirSync('test-results',{recursive:true});
     ['expertise','2500','einmal','Fachartikel'],
     ['loesung','1000','einmal','Insurance Spotlight'],
     ['sichtbarkeit','10000','quartal','Themenkampagne'],
-    ['dauer','m3000','laufend','Thought Leadership'],
+    ['dauer','m3000','laufend','Medienpartnerschaft'],
     ['erkenntnisse','5000','einmal','Markt-Check'],
     ['dialog','1000','einmal',null],
     ['dialog','individuell','einmal','25 EXPERTS']
   ]){
-    await p.selectOption('#finder-goal',goal);
+    if(await p.inputValue('#finder-goal')!==goal) await p.click('[data-choice="'+goal+'"]');
     await p.selectOption('#finder-budget',budget);
     await p.selectOption('#timeline',period);
     assert.equal(await p.isVisible('#advice'),!!expected);

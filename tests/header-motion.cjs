@@ -11,6 +11,7 @@ fs.mkdirSync(output,{recursive:true});
     const page=await browser.newPage({viewport:{width:1440,height:1100},reducedMotion:'no-preference'});
     await page.route('https://formspree.io/**',r=>r.abort());
     await page.goto(process.env.TEST_URL||'http://127.0.0.1:8765',{waitUntil:'networkidle'});
+    await page.locator('.spatial-stage').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     await page.waitForFunction(()=>document.querySelector('.spatial-stage').dataset.renderer==='webgl');
     const stage=page.locator('.spatial-stage');
     // Decode browser screenshots in the browser so the test needs no image library.

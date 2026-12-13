@@ -17,6 +17,7 @@ fs.mkdirSync(output,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   try {
     await page.goto(base,{waitUntil:'networkidle'});
+    await page.locator('.spatial-stage').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     await page.waitForFunction(()=>document.querySelector('.spatial-stage').dataset.renderer==='webgl');
     assert.deepEqual(await page.locator('.site-nav').evaluate(e=>({height:e.getBoundingClientRect().height,color:getComputedStyle(e).backgroundColor})),{height:64,color:'rgb(255, 255, 255)'});
     assert.equal(await page.locator('.experience-primary').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(31, 79, 163)');
@@ -115,6 +116,7 @@ fs.mkdirSync(output,{recursive:true});
     const fallback=await browser.newContext({viewport:{width:390,height:844}});
     await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2'||type==='webgl')return null;return original.call(this,type,...args);};});
     const fp=await fallback.newPage();await fp.goto(base,{waitUntil:'networkidle'});
+    await fp.locator('.spatial-stage').scrollIntoViewIfNeeded();
     await fp.waitForFunction(()=>document.querySelector('.spatial-stage').dataset.renderer==='fallback');
     assert.equal(await fp.locator('.stage-poster').evaluate(i=>i.complete&&i.naturalWidth>0),true);
     assert.match(await fp.locator('.stage-poster').evaluate(i=>i.currentSrc),/stage-poster-mobile/);

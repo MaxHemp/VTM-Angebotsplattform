@@ -130,16 +130,21 @@ function featuredHTML(item) {
    monthly rates; no aggregate contract prices are presented. */
 // Short buying paths share the catalogue prices and the same request state.
 const highlights = [
-  ['spotlight','spotlight','Insurance Spotlight','Kurz & konkret','Eine IT-Lösung an einem Praxisfall zeigen.','research',['Bis zu 300 Wörter','Newsletter und LinkedIn','Grafik für Ihren Vertrieb']],
-  ['einzelartikel','einzelartikel','Fachartikel','Empfohlener Einstieg','Erklären Sie, wie Sie ein Problem bei Versicherern lösen.','editorial',['Redaktionelle Aufbereitung','Veröffentlichung im VTM','Newsletter und Social Media']],
-  ['themenkampagne','kampagne','Themenkampagne','6–8 Wochen','Leser vom Fachbeitrag ins Gespräch bringen.','dialog',['Fachbeiträge','Moderiertes Webinar','Newsletter und LinkedIn']],
-  ['themenpartnerschaft','partnerschaft','Partnerschaft','Quartalsweise kündbar','Über das Jahr hinweg ein Fachthema besetzen.','podcast',['Jahresplanung','Eigenes Themendossier','Fachbeiträge und Webinare']]
+  ['spotlight','spotlight','Einfach ausprobieren','Stellen Sie einen konkreten Einsatz Ihrer Lösung vor.','format-article',['Kurzbeitrag bis 300 Wörter','Newsletter und LinkedIn','Grafik für Ihren Vertrieb']],
+  ['einzelartikel','einzelartikel','Unsere Empfehlung','Zeigen Sie, wie Ihr Team ein Problem bei Versicherern löst.','example-adesso',['Redaktionelle Aufbereitung','Newsletter und Social Media','Veröffentlichung im VTM']],
+  ['themenkampagne','kampagne','In 6–8 Wochen ins Gespräch','Laden Sie Leser Ihrer Fachbeiträge zum Webinar ein.','format-webinar',['Fachbeiträge und Verbreitung','Moderiertes Webinar','Newsletter und LinkedIn']],
+  ['themenpartnerschaft','partnerschaft','Dauerhaft sichtbar bleiben','Besetzen Sie ein Thema mit einer eigenen Fachserie.','example-bsi',['Themendossier und Webinare','Quartalsweise kündbar','Redaktionsplan für ein Jahr']]
 ];
 function highlightsHTML(){
-  return highlights.map(([id,path,title,label,benefit,image,points])=>{
+  return highlights.map(([id,path,label,benefit,image,points])=>{
     const item=catalog.items.find(i=>i.id===id);
+    const title=item.name;
     return `<article class="product ${id==='einzelartikel'?'featured':''}">
-      <img src="assets/editorial-${image}.webp" alt="" loading="lazy">
+      <div class="preview preview-${path}" aria-hidden="true">
+        <img src="assets/${image}.webp" alt="" loading="lazy">
+${id==='themenpartnerschaft'?'<img src="assets/example-vobapay.webp" alt="" loading="lazy"><img src="assets/example-adesso.webp" alt="" loading="lazy">':''}
+${id==='spotlight'?'<div class="phone"><b>VTM</b><small>Insurance Spotlight</small><strong>KI in der Schadenprüfung</strong><i></i><i></i><i></i></div>':''}
+      </div>
       <div class="product-info">
         <p class="product-label">${label}</p><h3>${title}</h3>
         <p class="benefit-line">${benefit}</p>

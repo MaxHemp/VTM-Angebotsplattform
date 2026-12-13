@@ -64,7 +64,7 @@
       "id": "themenpartnerschaft",
       "group": "vtm",
       "format": "Langfristig im Markt verankern",
-      "name": "Thought Leadership Kampagne",
+      "name": "Medienpartnerschaft",
       "desc": "Verankern Sie Ihr Unternehmen mit klarer Expertise im Versicherungsmarkt. Ein auf zwölf Monate angelegter Redaktionsplan verbindet vier Schwerpunkte, fundierte Inhalte und regelmäßigen Austausch. Quartalsweise kündbar.",
       "includes": [
         "Leistungsumfang bei zwölf Monaten Zusammenarbeit:",
@@ -111,7 +111,7 @@
       "id": "einzelartikel",
       "group": "einzel",
       "format": "Veröffentlichung",
-      "name": "Einzelartikel",
+      "name": "Fachartikel",
       "desc": "Ihr Fachbeitrag erscheint im VersicherungsTech Magazin und erreicht Entscheider über Newsletter und Social Media.",
       "includes": [
         "Redaktionelle Aufbereitung und Veröffentlichung auf VTM",

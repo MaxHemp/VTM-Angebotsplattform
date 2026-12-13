@@ -607,3 +607,153 @@
   .site-footer .footer-brand p {margin-block:8px}
 }
 .no-js a[href="#beratung"] {display:none}
+
+/* Publication layout, with the media viewer available below the guide. */
+@media screen {
+ .opening {background:linear-gradient(112deg,#091735 20%,#112f60)}
+ .opening .experience-layout {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:clamp(44px,5vw,86px)}
+ .opening .experience-intro {display:block;padding:0;min-width:0}
+ .opening h1 {font-size:clamp(40px,4.55vw,64px);line-height:1.04;letter-spacing:-.043em;margin:0;text-wrap:balance}
+ .opening .experience-lead {max-width:49ch;margin:22px 0 24px!important;font-size:18px;color:#d7e3f8;line-height:1.56}
+ .edition-label,.journey-copy .eyebrow,#advice .eyebrow {font:500 15px/1.45 var(--vtm-font-text);letter-spacing:0;text-transform:none;margin:0 0 14px;color:#225197}
+ .opening .edition-label {color:#b4cffb}
+ .opening .hero-actions {flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap}
+ .opening .hero-actions a {font-size:16px;min-height:48px;color:white}
+ .issue {width:100%;min-width:0;margin:0;position:relative}
+ .issue img {width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 20px 50px #01092455}
+ .issue figcaption {color:#bdceed;margin-top:14px;font-size:14px}
+ .opening .clients {justify-content:flex-start;gap:clamp(20px,4vw,70px);padding-block:20px}
+ .opening .clients a {font-size:21px;min-height:44px;display:inline-flex;align-items:center}
+ .opening .clients span {font-size:15px}
+ .reach-interlude {padding-block:36px}
+ .reach-interlude .eyebrow,.finder-heading .kicker,.journey-heading .eyebrow,.kapitel-kopf .kicker,.journey-tabs button :is(b,span),.stage-choices button>span {display:none}
+ .offer-finder .journey-section {background:#f3f6fb;margin-block:48px;padding-block:40px}
+ .journey-section .journey-tabs {position:static;background:none;margin:24px 0;padding:0}
+ .journey-tabs button {font-size:17px;border-radius:9px;min-height:48px;padding:12px 20px}
+ .journey-panel {margin:0;gap:4%}
+ .journey-panel img {display:block}
+ .journey-copy>p:not(.eyebrow),.event-description p:not(.edition-label),.kapitel .lead,.journey-heading>p:last-child {font:400 17px/1.55 var(--vtm-font-text);color:#435675}
+ .journey-copy .journey-more {display:flex;margin:8px 0 0}
+ .offer-finder h2,.reach-interlude h2,#experts h2,.media-room h2,#zusammenarbeit h2,#anfrage h2 {font:400 clamp(32px,3vw,42px)/1.13 'VTM Bricolage',Arial,sans-serif;letter-spacing:-.034em;text-wrap:balance;margin:0 0 14px}
+ .offer-finder .product {border-radius:12px}
+ .product .preview {position:relative;overflow:hidden;aspect-ratio:1.9;background:#d7e3f3;isolation:isolate}
+ .product .preview img {position:static;width:100%;height:100%;display:block;border-radius:0;object-fit:cover}
+ .preview-spotlight .phone {position:absolute;left:32%;top:9%;width:40%;height:113%;transform:rotate(-7deg);border:4px solid #101931;box-shadow:0 6px 12px #07163280;background:white;padding:6% 3%;border-radius:13px;font:600 clamp(10px,1vw,16px)/1.05 Arial;color:#091736}
+ .phone b,.phone small,.phone i {display:block;margin-bottom:8%;color:#184793}
+ .product .phone small {font:.64em/1.2 Arial}
+ .phone strong {font:inherit;display:block}
+ .phone i {height:3%;background:#dfebf6;margin:6% 0}
+ .product .preview-partnerschaft img {position:absolute;top:7%;left:5%;width:74%;height:auto;transform:rotate(-5deg);border-radius:4px;box-shadow:0 4px 14px #06183252}
+ .product .preview-partnerschaft img:nth-child(2){left:14%;top:22%;transform:rotate(0)}
+ .product .preview-partnerschaft img:last-child {left:21%;top:38%;transform:rotate(5deg)}
+ .product h3 {font-size:clamp(20px,1.58vw,24px);overflow-wrap:anywhere}
+ .product li {font-size:15px}
+ .product:not(.featured) li::before {background:#305eae}
+ .product .product-actions a {font-size:15px}
+ .advisor .finder-controls {grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:16px}
+ .advisor .goals {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .advisor .goals button {text-decoration:none;background:#193465;color:white;border:1px solid #5474a4;border-radius:9px;text-align:left;padding:14px;cursor:pointer;font:500 16px/1.3 var(--vtm-font-text);min-height:58px}
+ .advisor .goals button:hover {background:#294f89}
+ .advisor .goals button[aria-pressed=true] {background:white;color:#163f84;border-color:white}
+ .advisor .finder-controls label {font-size:15px}
+ .advisor .finder-controls select {font-size:16px}
+ .advisor #advice a[hidden] {display:none}
+ .advisor #advice a {margin:4px 12px 4px 0}
+ .advisor #reason {font-size:16px;line-height:1.6}
+ .media-room {background:#091736}
+ .media-room h2 {color:white;text-align:center}
+ .media-room .stage-choices button {padding:16px}
+ .media-room .stage-toolbar {justify-content:center;margin:0 0 12px}
+ .media-room .stage-toolbar>span,.media-room .stage-choices small {display:none}
+ .media-room .stage-captions {font-size:16px;min-height:0;padding:16px 0}
+ .media-room .stage-navigation {padding-bottom:8px}
+ .media-links {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;padding-bottom:24px}
+ .media-links a,.event-description .journey-more {display:inline-flex;align-items:center;min-height:44px;color:#dbe9ff;text-underline-offset:4px;font-size:16px}
+ .js .media-room:has([data-renderer=webgl]) .media-links {display:none}
+ #experts .event-example {margin-block:50px;gap:4%}
+ #experts .event-description p:not(.edition-label) {margin:12px 0 18px}
+ #experts .event-description .journey-more {color:#1f4fa3;margin-right:12px}
+ #experts .event-description .btn {margin-right:12px}
+ #experts .event-art::after {background:linear-gradient(transparent 62%,#09173699)}
+ .scope-library>summary {font-size:17px;min-height:48px}
+ .site-footer .footer-list a {display:inline-flex;align-items:center;min-height:36px;font-size:15px}
+ .kapitel .faq-body p,#anfrage .field label {font-size:16px}
+ .kapitel .faq-body p {line-height:1.6}
+ .offer-finder #ihr-weg,#beratung,#experts,#finder-results {scroll-margin-top:0}
+ @media(max-width:1150px){
+  .offer-finder .entry-paths {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .advisor .finder-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .advisor .goals {grid-template-columns:repeat(2,1fr)}
+ }
+ @media(max-width:860px){
+  .opening .experience-layout {grid-template-columns:1fr;gap:24px;padding-block:30px}
+  .opening .experience-lead {margin:16px 0 18px!important;max-width:60ch;font-size:16px}
+  .opening .issue {max-width:540px}
+  .opening h1 {font-size:clamp(32px,8.35vw,46px)}
+  .opening .clients {padding-block:8px;gap:15px;justify-content:space-between}
+  .opening .clients a {font-size:17px}
+  .opening .clients span {font-size:14px}
+  #experts .event-example,.journey-panel {grid-template-columns:1fr;gap:20px}
+  #experts .event-example {margin-block:32px}
+  #experts .event-art {height:auto;min-height:0;aspect-ratio:1.6}
+  .journey-copy>p:not(.eyebrow),.event-description p:not(.edition-label),.kapitel .lead {font-size:16px}
+  .offer-finder .journey-section {padding-block:30px;margin-block:30px}
+  .journey-section .journey-tabs {margin:16px 0}
+  .media-room .stage-choices strong {font-size:15px}
+  .media-room .stage-choices button {padding:12px 6px}
+  .media-room .stage-captions {text-align:left;line-height:1.45}
+  .site-footer .footer-list a {min-height:44px}
+ }
+ @media(max-width:620px){
+  .opening .hero-actions {gap:6px 16px}
+  .opening .hero-actions a {font-size:15px}
+  .opening .experience-primary {gap:10px;padding:12px 14px}
+  .opening .issue figcaption {font-size:14px;margin-top:8px}
+  .opening .edition-label {font-size:14px;margin-bottom:12px}
+  .offer-finder .entry-paths {grid-template-columns:1fr;gap:16px}
+  .product .preview {width:31%;position:absolute;right:13px;top:15px;aspect-ratio:1.65;border-radius:7px}
+  .product .preview .phone {font:600 5px/1.1 Arial;border-width:2px;border-radius:5px;width:43%}
+  .product .product-label,.product h3 {max-width:64%;font-size:14px}
+  .product h3 {font-size:clamp(18px,5.2vw,24px);hyphens:auto}
+  .product .benefit-line {margin:18px 0 10px}
+  .product ul {display:block;margin-bottom:10px}
+  .product li {font-size:15px;margin-block:4px}
+  .product li:last-child {display:none}
+  .product .product-actions {justify-content:space-between;gap:8px}
+  .product .product-actions>a {min-height:46px;padding-inline:14px}
+  .advisor .finder-controls {grid-template-columns:minmax(0,1fr);gap:12px}
+  .advisor .goals {gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .advisor .goals button {font-size:15px;padding:12px 8px;hyphens:auto;overflow-wrap:anywhere}
+  .advisor #advice a {display:flex;margin:4px 0}
+  .advisor #advice h4 {font-size:20px}
+  .media-room .spatial-stage {height:245px}
+  .media-links {flex-direction:column;align-items:center;gap:0}
+  .media-room h2,.offer-finder h2,#experts h2,#anfrage h2,#zusammenarbeit h2,.reach-interlude h2 {font-size:29px}
+ }
+ @media(max-width:380px){
+  .opening .clients span {display:none}
+  .opening .hero-actions {display:grid}
+  .opening .hero-actions a {justify-content:center}
+  .product .preview {width:25%}
+  .product .product-label,.product h3 {max-width:71%}
+  .advisor .goals button {font-size:14px}
+ }
+}
+@media print {.media-room,#experts,#ihr-weg {display:none!important}}
+.quick-contact {display:none}
+@media screen and (max-width:1050px){
+ .site-nav .nav-inner {gap:10px}
+ .site-nav .quick-contact {display:inline-flex;margin-left:auto;min-height:44px;align-items:center;color:#1f4fa3;font-size:15px;font-weight:500;text-decoration:none;padding-inline:5px}
+ .site-nav .nav-toggle {margin-left:0;flex-shrink:0}
+ .site-nav .logo-link img {width:min(50vw,210px)}
+ .site-nav .logo-link {min-width:0;flex-shrink:1}
+ .advisor .goals button {text-decoration:none}
+ .opening .hero-actions a {font-size:14px}
+ .advisor .finder-controls select {min-height:46px}
+ .stage-captions a {display:inline-flex;align-items:center;min-height:44px}
+}
+@media screen and (max-width:430px) {
+ .opening .hero-actions {gap:4px 10px}
+ .opening .hero-actions a {justify-content:center}
+ .opening .hero-actions .experience-primary {gap:6px;padding-inline:10px}
+}

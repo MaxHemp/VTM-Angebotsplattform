@@ -55,7 +55,7 @@ fs.mkdirSync(output, {recursive:true});
     assert.equal((await visibleOffers())[0],'spotlight');
     await page.getByLabel('Budget je Leistung (netto)',{exact:true}).selectOption('2500');
     assert.deepEqual(await visibleOffers(),['spotlight','einzelartikel','podcast-ads']);
-    await page.getByLabel('Ihr Kommunikationsziel',{exact:true}).selectOption('erkenntnisse');
+    await page.click('[data-choice="erkenntnisse"]');
     assert.equal(await page.locator('#finder-empty').isVisible(),true);
     await page.getByRole('button',{name:'Filter zurücksetzen',exact:true}).click();
     assert.equal((await visibleOffers()).length,16);
