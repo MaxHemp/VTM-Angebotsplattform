@@ -918,3 +918,24 @@
  .offer-finder .product-info .benefit-line {min-height:4.5em}
  .offer-finder .product-info ul {margin-bottom:24px}
 }
+
+/* Language switch */
+.site-nav .languages {display:flex;align-items:center;flex:none;margin-left:auto;font:500 14px/1 var(--vtm-font-text);color:#0a1638}
+.languages :is(a,span) {display:grid;place-items:center;min-height:44px;width:38px}
+.languages a {color:#1f4fa3;text-decoration:none}
+.languages a:hover {text-decoration:underline;text-underline-offset:4px}
+.languages [aria-current] {font-weight:700;position:relative}
+.languages [aria-current]::after {content:"";position:absolute;bottom:7px;width:18px;height:2px;background:#1f4fa3}
+.languages > :first-child {border-right:1px solid transparent;background:linear-gradient(#ccd5e2,#ccd5e2) right center/1px 14px no-repeat}
+@media(min-width:1051px){
+ .site-nav .languages {order:2;margin-left:0}
+ .site-nav .nav-inner {gap:16px}
+}
+@media(max-width:1300px){.site-nav .nav-context {display:none}}
+@media(max-width:1050px){
+ .site-nav .quick-contact {margin-left:0}
+ .site-nav .nav-inner {gap:6px}
+ .site-nav .logo-link img {max-width:100%;height:auto}
+}
+@media(max-width:374px){.site-nav .nav-inner {gap:3px} .languages :is(a,span){width:32px}}
+@media print {.languages {display:none!important}}

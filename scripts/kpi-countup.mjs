@@ -1,7 +1,7 @@
 // Final values stay in the HTML for no-JS, assistive technology and printing.
 const values=[...document.querySelectorAll('[data-kpi-target]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const formatter=new Intl.NumberFormat('de-DE');
+const formatter=new Intl.NumberFormat(document.documentElement.lang==='en'?'en-GB':'de-DE');
 const played=new WeakSet(),frames=new Map();
 function finish(value){
   cancelAnimationFrame(frames.get(value));frames.delete(value);played.add(value);

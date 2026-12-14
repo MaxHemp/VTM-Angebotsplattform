@@ -1,3 +1,4 @@
+const english=document.documentElement.lang==='en';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
@@ -5,7 +6,7 @@ import { createStudioObjects } from './studio-objects.mjs';
 
 // The objects are format visualisations, not photographs of products or events.
 const host = document.querySelector('.spatial-stage');
-if (host) start().catch(() => { host.dataset.renderer = 'fallback'; const b=document.getElementById('stage-motion');b.disabled=true;b.textContent='Standansicht'; });
+if (host) start().catch(() => { host.dataset.renderer = 'fallback'; const b=document.getElementById('stage-motion');b.disabled=true;b.textContent=(english?'Still image':'Standansicht'); });
 
 async function start() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -108,7 +109,7 @@ async function start() {
   });resize.observe(host);
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;host.dataset.visible=String(visible);resume();},{rootMargin:'80px'});observer.observe(host);
   const motion=document.getElementById('stage-motion');
-  function motionLabel(){motion.disabled=reduce.matches;motion.textContent=reduce.matches?'Bewegung reduziert':paused?'Bewegung fortsetzen':'Bewegung pausieren';motion.setAttribute('aria-pressed',String(paused));host.dataset.motion=paused?'off':'on';}
+  function motionLabel(){motion.disabled=reduce.matches;motion.textContent=reduce.matches?(english?'Reduced motion':'Bewegung reduziert'):paused?(english?'Resume motion':'Bewegung fortsetzen'):(english?'Pause motion':'Bewegung pausieren');motion.setAttribute('aria-pressed',String(paused));host.dataset.motion=paused?'off':'on';}
   motion.addEventListener('click',()=>{paused=!paused;motionLabel();resume();});
   function neutral(){down=null;for(const item of media)item.x=item.y=0;host.dataset.activeMedium='';}
   reduce.addEventListener('change',()=>{
@@ -161,7 +162,7 @@ async function start() {
   host.addEventListener('lostpointercapture',()=>{down=null;});
   pointerSurface.addEventListener('pointercancel',neutral);
   pointerSurface.addEventListener('pointerleave',neutral);
-  renderer.domElement.addEventListener('webglcontextlost',ev=>{ev.preventDefault();destroyed=true;cancelAnimationFrame(raf);host.dataset.renderer='fallback';motion.disabled=true;motion.textContent='Standansicht';});
+  renderer.domElement.addEventListener('webglcontextlost',ev=>{ev.preventDefault();destroyed=true;cancelAnimationFrame(raf);host.dataset.renderer='fallback';motion.disabled=true;motion.textContent=(english?'Still image':'Standansicht');});
   window.addEventListener('pagehide',()=>{destroyed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();renderer.dispose();environment.dispose();},{once:true});
   render(0);host.dataset.renderer='webgl';resume();
 }

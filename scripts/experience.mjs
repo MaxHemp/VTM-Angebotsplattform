@@ -1,3 +1,13 @@
+const english=document.documentElement.lang==='en';
+const languageLink=document.querySelector('.languages a');
+languageLink.addEventListener('click',()=>{
+  const top=document.querySelector('.site-nav').getBoundingClientRect().bottom+24;
+  const section=[...document.querySelectorAll('main section[id],#beratung')].findLast(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.top<=top && rect.bottom>top;
+  });
+  languageLink.hash=section?.id||'';
+});
 import './kpi-countup.mjs';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const navigation=document.querySelector('.site-nav');
@@ -10,7 +20,7 @@ function syncNavigation(){
   const compact=compactNavigation.matches;
   menuButton.hidden=!compact;menu.hidden=compact&&!menuOpen;
   menuButton.setAttribute('aria-expanded',String(compact&&menuOpen));
-  menuButton.setAttribute('aria-label',menuOpen?'Menü schließen':'Menü öffnen');
+  menuButton.setAttribute('aria-label',menuOpen?(english?'Close menu':'Menü schließen'):(english?'Open menu':'Menü öffnen'));
   navigation.classList.toggle('is-menu-open',compact&&menuOpen);
 }
 menuButton.addEventListener('click',()=>{menuOpen=!menuOpen;syncNavigation();});
@@ -29,7 +39,7 @@ function syncVideo() {
   const play = videoWanted && videoVisible && !document.hidden && !video.closest('[hidden]');
   if (play) video.play().catch(() => { videoWanted=false; syncVideo(); });
   else video.pause();
-  videoButton.textContent = videoWanted ? 'Szene pausieren' : 'Szene abspielen';
+  videoButton.textContent = videoWanted ? (english?'Pause video':'Szene pausieren') : (english?'Play video':'Szene abspielen');
   videoButton.setAttribute('aria-pressed',String(!videoWanted));
 }
 function chooseJourney(id, focus=false) {
@@ -95,8 +105,10 @@ function syncBuilder() {
   cards.forEach(card=>card.hidden=!showAll&&!card.classList.contains('is-selected'));
   document.querySelectorAll('.config-group').forEach(group=>group.hidden=!showAll&&!group.querySelector('.offer-card.is-selected'));
   document.getElementById('config-empty').hidden=showAll||selected.length>0;
-  document.getElementById('config-review-note').textContent=showAll?'Alle Leistungen zum Zusammenstellen':selected.length?`${selected.length} ausgewählte ${selected.length===1?'Leistung':'Leistungen'} · Menge und Edition hier anpassen`:'Ihre Auswahl beginnt bei Ihrem Vorhaben.';
-  builderToggle.textContent=showAll?'Nur meine Auswahl anzeigen':'Weitere Leistungen hinzufügen';
+  document.getElementById('config-review-note').textContent=english?
+    (showAll?'All services':selected.length?`${selected.length} ${selected.length===1?'service':'services'} selected · Adjust quantities below`:'Start by choosing a service.'):
+    showAll?'Alle Leistungen zum Zusammenstellen':selected.length?`${selected.length} ausgewählte ${selected.length===1?'Leistung':'Leistungen'} · Menge und Edition hier anpassen`:'Ihre Auswahl beginnt bei Ihrem Vorhaben.';
+  builderToggle.textContent=showAll?(english?'Show my selection only':'Nur meine Auswahl anzeigen'):(english?'Add more services':'Weitere Leistungen hinzufügen');
   builderToggle.setAttribute('aria-pressed',String(showAll));
 }
 builderToggle.addEventListener('click',()=>{showAll=!showAll;syncBuilder();});
@@ -107,8 +119,8 @@ syncBuilder();
 const stage=document.querySelector('.spatial-stage');
 const motion=document.getElementById('stage-motion');
 function showFallback(){
-  stage.dataset.renderer='fallback';motion.disabled=true;motion.textContent='Standansicht';
-  document.querySelector('.stage-toolbar > span').textContent='Formatvisualisierung · Standansicht';
+  stage.dataset.renderer='fallback';motion.disabled=true;motion.textContent=(english?'Still image':'Standansicht');
+  document.querySelector('.stage-toolbar > span').textContent=(english?'Media overview · Still image':'Formatvisualisierung · Standansicht');
 }
 const rendererObserver=new MutationObserver(()=>{if(stage.dataset.renderer==='fallback'){rendererObserver.disconnect();showFallback();}});
 rendererObserver.observe(stage,{attributes:true,attributeFilter:['data-renderer']});
